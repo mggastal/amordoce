@@ -75,6 +75,7 @@ def safe(v):
 import re, pathlib
 from urllib.parse import urlparse as _urlparse
 _THUMBS_USADAS=set(); _THUMB_DIRS=set()
+AD_LABEL={}
 def _thumb_key(url):
     """Nome estável da miniatura: host + caminho do arquivo, sem a query assinada da Meta
     (ela muda todo dia e, com hash da URL inteira, a pasta imgs/ crescia sem parar)."""
@@ -137,6 +138,15 @@ def load_meta():
     print(f"     Coluna: {', '.join(c for c in CONV_COLS if c in df.columns)}")
     df["is_lct"]=df["campaign"].str.contains(LANCAMENTO_COD,na=False,case=False) if LANCAMENTO_COD else True
     df=df.dropna(subset=["date"])
+    # A planilha não traz o ID do anúncio e a conta tem vários anúncios com o MESMO nome no
+    # mesmo conjunto. O arquivo da miniatura (id do criativo na Meta) separa um do outro.
+    df["adk"]=df["thumb"].astype(str).map(lambda u: "" if u in ("nan","") else _urlparse(u).path.rsplit("/",1)[-1]) if "thumb" in df.columns else ""
+    # numera os repetidos (2, 3...) pela ordem em que começaram a rodar, igual em todos os períodos
+    _prim=df.groupby(["campaign","adset","ad","adk"])["date"].min().reset_index().sort_values("date")
+    _prim["ordem"]=_prim.groupby(["campaign","adset","ad"]).cumcount()+1
+    _prim["qtd"]=_prim.groupby(["campaign","adset","ad"])["adk"].transform("count")
+    global AD_LABEL
+    AD_LABEL={(r.campaign,r.adset,r.ad,r.adk):(f"#{r.ordem} · {r.ad}" if r.qtd>1 else r.ad) for r in _prim.itertuples()}
     print(f"     {len(df)} linhas | {df['date'].min().date()} → {df['date'].max().date()}")
     print(f"     Total conversões: {df['leads'].sum():.0f}")
     return df
@@ -256,7 +266,7 @@ def meta_tables_period(df, p, img_dir):
             "cpe":round(sp/eng,2) if eng>0 else None}
     camp_st={k:_pick_status(g) for k,g in df.groupby("campaign")}
     adset_st={(c,a):_pick_status(g) for (c,a),g in df.groupby(["campaign","adset"])}
-    ad_st={(c,a,n):_pick_status(g) for (c,a,n),g in df.groupby(["campaign","adset","ad"])}
+    ad_st={(c,a,n,k):_pick_status(g) for (c,a,n,k),g in df.groupby(["campaign","adset","ad","adk"])}
     camps=[{"n":str(r["campaign"]),"status":camp_st.get(str(r["campaign"]),""),**calc_row(r)}
            for _,r in ag(p,"campaign").sort_values("leads",ascending=False).iterrows()]
     adsets=[{"n":str(r["adset"]),"camp":str(r["campaign"]),"status":adset_st.get((str(r["campaign"]),str(r["adset"])),""),**calc_row(r)}
@@ -264,10 +274,10 @@ def meta_tables_period(df, p, img_dir):
     df_full_thumb=df[df["thumb"].notna()&(df["thumb"].astype(str)!="nan")] if "thumb" in df.columns else pd.DataFrame()
     thumb_map={}
     for _,r in df_full_thumb.iterrows():
-        k=(str(r["ad"]),str(r["adset"]),str(r["campaign"]))
+        k=(str(r["ad"]),str(r["adset"]),str(r["campaign"]),str(r["adk"]))
         if k not in thumb_map: thumb_map[k]=download_thumb(str(r["thumb"]),img_dir)
     ads_extra={_c:(_c,"sum") for _c in ["reach","engagement","shares","comments","saves","thruplay"] if _c in p.columns}
-    ads_agg=p.groupby(["ad","adset","campaign"]).agg(spend=("spend","sum"),impressions=("impressions","sum"),
+    ads_agg=p.groupby(["ad","adset","campaign","adk"]).agg(spend=("spend","sum"),impressions=("impressions","sum"),
         link_clicks=("link_clicks","sum"),clicks=("clicks","sum"),leads=("leads","sum"),**ads_extra
     ).reset_index().sort_values("leads",ascending=False)
     ads=[]
@@ -275,9 +285,9 @@ def meta_tables_period(df, p, img_dir):
         sp=round(float(r["spend"]),2); imp=int(r["impressions"])
         lc=int(r["link_clicks"]); cl=int(r["clicks"]) if "clicks" in r.index else lc; ld=int(r["leads"])
         _eng=int(r["engagement"]) if "engagement" in r.index else 0
-        k=(str(r["ad"]),str(r["adset"]),str(r["campaign"]))
-        ads.append({"n":str(r["ad"]),"adset":str(r["adset"]),"camp":str(r["campaign"]),
-            "status":ad_st.get((str(r["campaign"]),str(r["adset"]),str(r["ad"])),""),
+        k=(str(r["ad"]),str(r["adset"]),str(r["campaign"]),str(r["adk"]))
+        ads.append({"n":AD_LABEL.get((r["campaign"],r["adset"],r["ad"],r["adk"]),str(r["ad"])),"adset":str(r["adset"]),"camp":str(r["campaign"]),
+            "status":ad_st.get((str(r["campaign"]),str(r["adset"]),str(r["ad"]),str(r["adk"])),""),
             "thumb":thumb_map.get(k,""),"spend":sp,"imp":imp,"lc":lc,"cl":cl,"ld":ld,
             "reach":int(r["reach"]) if "reach" in r.index else 0,"engagement":_eng,
             "shares":int(r["shares"]) if "shares" in r.index else 0,
