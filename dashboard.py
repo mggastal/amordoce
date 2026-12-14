@@ -101,10 +101,13 @@ def download_thumb(url, d):
         fname = hashlib.md5(_thumb_key(url).encode()).hexdigest()[:16] + ext
         _THUMBS_USADAS.add(fname); _THUMB_DIRS.add(str(d))
         fp=d/fname
+        # a Meta às vezes devolve um GIF/JPG de 1x1 (~68 bytes) no lugar da miniatura:
+        # isso não conta como imagem; apaga e tenta de novo (ou tenta outra URL do mesmo anúncio)
+        if fp.exists() and fp.stat().st_size<1000: fp.unlink()
         if not fp.exists():
             r=requests.get(url,timeout=10,headers={"User-Agent":"Mozilla/5.0"})
-            if r.status_code==200: fp.write_bytes(r.content)
-            else: return ""
+            if r.status_code==200 and len(r.content)>=1000: fp.write_bytes(r.content)
+            else: _THUMBS_USADAS.discard(fname); return ""
         return "thumbs/"+fname
     except: return ""
 
@@ -273,9 +276,13 @@ def meta_tables_period(df, p, img_dir):
             for _,r in ag(p,["campaign","adset"]).sort_values("leads",ascending=False).iterrows()]
     df_full_thumb=df[df["thumb"].notna()&(df["thumb"].astype(str)!="nan")] if "thumb" in df.columns else pd.DataFrame()
     thumb_map={}
+    # tenta a URL mais recente primeiro (as antigas da Meta expiram); se falhar, tenta as outras
+    if len(df_full_thumb):
+        df_full_thumb=df_full_thumb.sort_values("date",ascending=False).drop_duplicates(["ad","adset","campaign","adk","thumb"])
     for _,r in df_full_thumb.iterrows():
         k=(str(r["ad"]),str(r["adset"]),str(r["campaign"]),str(r["adk"]))
-        if k not in thumb_map: thumb_map[k]=download_thumb(str(r["thumb"]),img_dir)
+        if thumb_map.get(k): continue
+        thumb_map[k]=download_thumb(str(r["thumb"]),img_dir)
     ads_extra={_c:(_c,"sum") for _c in ["reach","engagement","shares","comments","saves","thruplay"] if _c in p.columns}
     ads_agg=p.groupby(["ad","adset","campaign","adk"]).agg(spend=("spend","sum"),impressions=("impressions","sum"),
         link_clicks=("link_clicks","sum"),clicks=("clicks","sum"),leads=("leads","sum"),**ads_extra
