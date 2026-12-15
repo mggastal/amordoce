@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Menu de Ano Novo · Amor Doce</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: 540px 960px; margin: 0; }
+  /* PDF: sem rgba, opacity, sombra, filtro ou PNG com transparência (leitores do celular desenham fundo preto) */
+  :root {
+    --noite: #16233F; --noite-escura: #0D1630; --noite-clara: #E9ECF3; --noite-linha: #2C3A58;
+    --ouro: #C9A24A; --ouro-escuro: #A9842F; --ouro-claro: #F3E7C6;
+    --champanhe: #F8F3EA; --branco: #FFFDFA; --texto: #2A2E3D; --suave: #6E7183; --borda: #E3E0DA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--champanhe); }
+  body { font-family: 'Nunito', sans-serif; color: var(--texto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  img { display: block; }
+  a { text-decoration: none; color: inherit; }
+
+  .pag { width: 540px; height: 960px; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: var(--champanhe); display: flex; flex-direction: column; }
+  .pag:last-child { page-break-after: auto; break-after: auto; }
+  .noite { background: var(--noite); color: #fff; }
+  .noite { background: var(--noite) url("img/fundo-noite.jpg") center / 540px 960px no-repeat; }
+  .noite > * { position: relative; }
+  .fogo { position: absolute; color: #6E5E38; }
+  .fogo svg { width: 100%; height: 100%; }
+
+  .topo { display: flex; justify-content: space-between; align-items: center; padding: 26px 32px 0; }
+  .topo img { height: 34px; }
+  .topo span { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro-escuro); }
+  .rodape { margin-top: auto; padding: 0 32px 22px; display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--suave); }
+  .noite .rodape { color: #A9B1C4; }
+
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro-escuro); }
+  .noite .tag { color: var(--ouro); }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 700; }
+  h2.secao { font-size: 40px; color: var(--noite); line-height: 1.05; margin: 6px 0 6px; }
+  .sub { font-size: 14px; color: var(--suave); line-height: 1.5; }
+  .cab { padding: 18px 32px 14px; }
+  .enfeite { color: var(--ouro); font-size: 12px; letter-spacing: .3em; margin-bottom: 4px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 100px; font-weight: 800; font-size: 13px; padding: 10px 18px; background: var(--noite); color: #fff; }
+  .btn svg { width: 15px; height: 15px; fill: currentColor; }
+  .btn.ouro { background: var(--ouro); color: var(--noite-escura); }
+  .btn.grande { font-size: 16px; padding: 15px 28px; }
+  .btn.cheio { width: 100%; }
+
+  .tamanhos { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .tamanhos li { font-size: 13.5px; font-weight: 700; border-bottom: 1px dashed var(--borda); padding-bottom: 5px; }
+  .tamanhos li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .tamanhos li::before { content: "✦  "; color: var(--ouro); font-size: 10px; }
+  .sabores { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; }
+  .sabores li { font-size: 11.5px; font-weight: 800; background: var(--noite-clara); color: var(--noite); padding: 4px 10px; border-radius: 100px; }
+  .info { font-size: 12.5px; font-weight: 800; color: var(--ouro-escuro); }
+  .desc { font-size: 13px; line-height: 1.5; color: var(--suave); }
+
+  .destaque { margin: 0 32px; background: var(--branco); border: 1px solid var(--borda); border-radius: 20px; overflow: hidden; }
+  .destaque img { width: 100%; height: 330px; object-fit: cover; }
+  .destaque .corpo { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; }
+  .destaque h3 { font-size: 24px; color: var(--noite); line-height: 1.1; }
+  .linhas { padding: 0 32px; display: flex; flex-direction: column; gap: 12px; }
+  .linha { display: flex; background: var(--branco); border: 1px solid var(--borda); border-radius: 16px; overflow: hidden; }
+  .linha img { width: 168px; flex-shrink: 0; object-fit: cover; }
+  .linha .corpo { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .linha h3 { font-size: 18px; color: var(--noite); line-height: 1.15; }
+  .linha .btn { align-self: flex-start; padding: 8px 14px; font-size: 12px; margin-top: auto; }
+  .grade { padding: 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mini { background: var(--branco); border: 1px solid var(--borda); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .mini img { width: 100%; height: 230px; object-fit: cover; object-position: center 60%; }
+  .mini .corpo { padding: 10px 12px 12px; }
+  .mini h3 { font-size: 16px; color: var(--noite); line-height: 1.15; }
+</style>
+</head>
+<body>
+
+<!-- 1. CAPA -->
+<section class="pag noite">
+  <div class="fogo" style="width:260px;height:260px;left:-70px;top:-60px"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path id="estouro" d="M50 50L50 8M50 50L50 92M50 50L8 50M50 50L92 50M50 50L20 20M50 50L80 80M50 50L80 20M50 50L20 80M50 50L35 12M50 50L65 88M50 50L88 35M50 50L12 65M50 50L65 12M50 50L35 88M50 50L88 65M50 50L12 35"/></svg></div>
+  <div class="fogo" style="width:170px;height:170px;right:-30px;top:120px"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><use href="#estouro"/></svg></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 36px 0;gap:14px">
+    <img src="img/logo-branca-noite.jpg" alt="Amor Doce" style="height:76px">
+    <p class="tag" style="margin-top:10px">Réveillon em Balneário Camboriú</p>
+    <h1 style="font-size:62px;line-height:1;margin-top:4px">Menu de<br><em style="font-style:italic;font-weight:600;color:var(--ouro-claro)">Ano Novo</em></h1>
+    <p style="font-family:'Playfair Display',serif;font-size:30px;color:var(--ouro)">2027</p>
+  </div>
+  <div style="position:relative;height:420px;margin:10px 30px 0">
+    <img src="img/travessa-ouro-branco-2.jpg" alt="" style="position:absolute;left:0;bottom:24px;width:220px;height:270px;object-fit:cover;border-radius:18px;border:5px solid #fff;transform:rotate(-5deg);">
+    <img src="img/tacas-bombom-uva-e-morango-loja.jpg" alt="" style="position:absolute;right:0;top:0;width:290px;height:350px;object-fit:cover;border-radius:18px;border:5px solid var(--ouro-claro);transform:rotate(3deg);">
+  </div>
+  <div class="rodape" style="justify-content:center;padding-top:18px">Encomendas com retirada em horário marcado</div>
+</section>
+
+<!-- 2. INFORMAÇÕES -->
+<section class="pag">
+  <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Informações</span></div>
+  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Antes de encomendar</p><h2 class="secao">Como funcionam as encomendas</h2></div>
+  <div style="padding:0 32px;display:flex;flex-direction:column;gap:12px">
+    <div style="background:var(--noite);color:#fff;border-radius:18px;padding:22px">
+      <p style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)">Retirada</p>
+      <p style="font-family:'Playfair Display',serif;font-size:34px;line-height:1.05;margin-top:6px">Horário marcado</p>
+      <p style="font-size:14px;color:#D3D8E4;margin-top:6px;line-height:1.5">O horário de retirada é combinado com a gente pelo WhatsApp, na hora do pedido.</p>
+    </div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5"><b style="color:var(--noite)">Pedido pelo WhatsApp</b><br>(47) 99148-9325</li>
+      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5"><b style="color:var(--noite)">Retirada na loja</b><br>Rua 3000, 445 · Centro · Balneário Camboriú - SC</li>
+    </ul>
+    <div style="margin-top:4px;background:var(--ouro-claro);border-radius:14px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--noite);text-align:center;line-height:1.5">Taças, travessas e salgados para a sua virada</div>
+    <a class="btn cheio grande" style="margin-top:6px" href="#" data-produto="">WAICON Fazer minha encomenda</a>
+  </div>
+  <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
+</section>
+
+<!-- 3. TAÇAS -->
+<section class="pag">
+  <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Sobremesas</span></div>
+  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Para brindar o ano novo</p><h2 class="secao">Taças</h2></div>
+  <div class="linhas">
+    <div class="linha" style="height:228px">
+      <img src="img/taca-bombom-uva-1.jpg" alt="Taça bombom de uva">
+      <div class="corpo">
+        <h3>Taça Bombom de Uva ou Morango</h3>
+        <p class="info">1,3 kg · serve 12 porções</p>
+        <p class="desc">Brigadeiro cremoso de chocolate branco, uva ou morangos frescos e ganache de chocolate meio amargo.</p>
+        <a class="btn" href="#" data-produto="a Taça Bombom de Uva ou Morango">WAICON Encomendar</a>
+      </div>
+    </div>
+    <div class="linha" style="height:218px">
+      <img src="img/taca-nozes-supreme.jpg" alt="Taça nozes supreme">
+      <div class="corpo">
+        <h3>Taça Nozes Supreme</h3>
+        <p class="info">1,3 kg · serve 12 porções</p>
+        <p class="desc">Brigadeiro cremoso de nozes, mousse de leite ninho e brigadeiro cremoso de doce de leite.</p>
+        <a class="btn" href="#" data-produto="a Taça Nozes Supreme">WAICON Encomendar</a>
+      </div>
+    </div>
+    <div class="linha" style="height:248px">
+      <img src="img/taca-ambrosia.jpg" alt="Taça ambrosia">
+      <div class="corpo">
+        <h3>Taça Ambrosia</h3>
+        <p class="info">1,2 kg · serve 10 porções</p>
+        <p class="desc">Sobremesa tradicional feita com leite, ovos e açúcar, cozidos lentamente até formar uma textura macia e uma calda caramelizada, com um toque de canela.</p>
+        <a class="btn" href="#" data-produto="a Taça Ambrosia">WAICON Encomendar</a>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
+</section>
+
+<!-- 4. TRAVESSAS -->
+<section class="pag">
+  <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Sobremesas</span></div>
+  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Travessas de 700 g</p><h2 class="secao">Sobremesas na travessa</h2><p class="sub">Ideais para levar para a virada. A taça bombom também vem na travessa, nos sabores uva e morango.</p></div>
+  <div class="grade">
+    <div class="mini"><img src="img/travessa-ouro-branco-2.jpg" alt="Travessa de ouro branco"><div class="corpo"><h3>Ouro branco</h3></div></div>
+    <div class="mini"><img src="img/travessa-abacaxi-com-coco.jpg" alt="Travessa de abacaxi com coco"><div class="corpo"><h3>Abacaxi com coco</h3></div></div>
+    <div class="mini"><img src="img/travessa-nozes-doce-de-leite-2.jpg" alt="Travessa de nozes e doce de leite"><div class="corpo"><h3>Nozes e doce de leite</h3></div></div>
+    <div class="mini"><img src="img/tacas-bombom-morango.jpg" alt="Bombom de morango"><div class="corpo"><h3>Bombom de uva ou morango</h3></div></div>
+  </div>
+  <div style="padding:14px 32px 0"><a class="btn cheio" href="#" data-produto="uma travessa de sobremesa">WAICON Encomendar travessa</a></div>
+  <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
+</section>
+
+<!-- 5. EMPADÃO -->
+<section class="pag">
+  <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Salgados</span></div>
+  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Para a ceia da virada</p><h2 class="secao">Empadão</h2></div>
+  <div class="destaque">
+    <img src="img/empadao.jpg" alt="Empadão" style="height:420px">
+    <div class="corpo">
+      <p class="info">Sabores</p>
+      <ul class="sabores"><li>Frango</li><li>Carne</li><li>Calabresa</li></ul>
+      <ul class="tamanhos" style="margin-top:4px"><li>700 g (5 fatias)</li><li>1,4 kg (10 fatias)</li></ul>
+      <a class="btn cheio" style="margin-top:6px" href="#" data-produto="o Empadão">WAICON Encomendar empadão</a>
+    </div>
+  </div>
+  <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
+</section>
+
+<!-- 6. TORTAS FRIAS -->
+<section class="pag">
+  <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Salgados</span></div>
+  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Para a ceia da virada</p><h2 class="secao">Tortas frias</h2></div>
+  <div class="linhas">
+    <div class="linha" style="height:330px">
+      <img src="img/torta-fria-frango.jpg" alt="Torta fria de frango" style="width:200px">
+      <div class="corpo">
+        <h3>Torta Fria de Frango</h3>
+        <ul class="tamanhos" style="margin-top:4px"><li>5 fatias</li><li>10 fatias</li></ul>
+        <a class="btn" href="#" data-produto="a Torta Fria de Frango">WAICON Encomendar</a>
+      </div>
+    </div>
+    <div class="linha" style="height:330px">
+      <img src="img/torta-fria-legumes.jpg" alt="Torta fria de legumes" style="width:200px">
+      <div class="corpo">
+        <h3>Torta Fria de Legumes</h3>
+        <ul class="tamanhos" style="margin-top:4px"><li>5 fatias</li><li>10 fatias</li></ul>
+        <a class="btn" href="#" data-produto="a Torta Fria de Legumes">WAICON Encomendar</a>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
+</section>
+
+<!-- 7. MOUSSES -->
+<section class="pag">
+  <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Salgados</span></div>
+  <div class="cab" style="padding-bottom:10px"><p class="tag">Ideal para servir de entrada</p><h2 class="secao" style="font-size:34px">Mousse Salgada de Atum</h2></div>
+  <div class="destaque">
+    <img src="img/mousse-salgada-atum.jpg" alt="Mousse salgada de atum" style="height:300px">
+    <div class="corpo">
+      <p class="desc">Ideal para servir de entrada ou com torradinhas.</p>
+      <ul class="tamanhos"><li>Mousse inteira</li></ul>
+      <a class="btn cheio" href="#" data-produto="a Mousse Salgada de Atum inteira">WAICON Encomendar mousse inteira</a>
+    </div>
+  </div>
+  <div class="linhas" style="margin-top:12px">
+    <div class="linha" style="height:170px">
+      <img src="img/mousse-atum-individual.jpg" alt="Mousse de atum individual">
+      <div class="corpo">
+        <h3>Mousse de Atum Individual</h3>
+        <p class="info">Peso aprox. 120 g · 1 porção</p>
+        <a class="btn" href="#" data-produto="a Mousse de Atum Individual">WAICON Encomendar</a>
+      </div>
+    </div>
+  </div>
+  <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
+</section>
+
+<!-- 8. ENCERRAMENTO -->
+<section class="pag noite">
+  <div class="fogo" style="width:220px;height:220px;right:-60px;top:-40px"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><use href="#estouro"/></svg></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 40px 0;gap:16px">
+    <img src="img/logo-branca-noite.jpg" alt="Amor Doce" style="height:64px">
+    <p class="tag" style="margin-top:8px">Ano Novo 2027</p>
+    <h2 style="font-size:40px;line-height:1.1">Comece o ano com <em style="color:var(--ouro-claro);font-weight:600">Amor Doce</em> na mesa</h2>
+    <p style="font-size:15px;color:#D3D8E4;line-height:1.6">Fale com a gente pelo WhatsApp, escolha suas delícias e combine o horário de retirada.</p>
+    <a class="btn ouro grande" style="margin-top:8px" href="#" data-produto="">WAICON Fazer minha encomenda</a>
+    <div style="margin-top:22px;font-size:13.5px;line-height:1.7;color:#C3CADA">
+      Rua 3000, 445 · Centro · Balneário Camboriú - SC<br>
+      WhatsApp (47) 99148-9325 · <a href="https://www.instagram.com/amordocebc/" style="color:var(--ouro-claro)">@amordocebc</a><br>
+      <a href="https://www.amordocebc.com.br/ano-novo/" style="color:var(--ouro-claro)">Ver o cardápio no site</a>
+    </div>
+  </div>
+  <div class="rodape" style="justify-content:center;padding-top:20px">Obrigada e Feliz Ano Novo!</div>
+</section>
+
+<script>
+  const WA = "5547991489325";
+  const ICONE = '<svg viewBox="0 0 24 24"><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.788.475 3.47 1.302 4.924L2 22l5.232-1.278A9.947 9.947 0 0012.001 22C17.523 22 22 17.522 22 12.001 22 6.478 17.523 2 12.001 2zm4.994 13.986c-.214.601-1.246 1.147-1.714 1.196-.424.044-.96.063-1.549-.097-.358-.1-.817-.234-1.401-.457-2.458-.961-4.059-3.405-4.184-3.563-.122-.158-.991-1.316-.991-2.509 0-1.194.625-1.782.846-2.026.222-.244.483-.304.644-.304.16 0 .322.001.464.008.148.007.348-.056.545.416.203.486.689 1.677.749 1.8.061.123.1.267.02.43-.08.162-.122.263-.241.405-.12.142-.252.317-.359.424-.12.119-.245.25-.105.49.14.242.622 1.027 1.335 1.664.917.817 1.69 1.069 1.932 1.19.242.12.383.1.524-.06.142-.162.609-.71.77-.954.162-.243.325-.202.547-.122.222.08 1.41.666 1.652.787.243.122.402.182.463.283.06.102.06.588-.154 1.189z"/></svg>';
+  document.querySelectorAll("a[data-produto]").forEach(a => {
+    const p = a.dataset.produto;
+    const msg = p ? `Olá! Vi o Menu de Ano Novo e quero encomendar ${p}.` : "Olá! Vi o Menu de Ano Novo e quero fazer uma encomenda.";
+    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    a.innerHTML = a.innerHTML.replace("WAICON", ICONE);
+  });
+</script>
+</body>
+</html>
