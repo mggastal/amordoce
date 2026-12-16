@@ -53,6 +53,18 @@
   .tamanhos li::before { content: "✦  "; color: var(--ouro); font-size: 10px; }
   .sabores { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; }
   .sabores li { font-size: 11.5px; font-weight: 800; background: var(--noite-clara); color: var(--noite); padding: 4px 10px; border-radius: 100px; }
+  .precos { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .precos li { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--noite); border-top: 1px dashed var(--borda); padding-top: 4px; }
+  .precos li small { font-weight: 600; color: var(--suave); font-size: 11px; margin-left: 6px; }
+  .precos b, .pr { font-family: 'Playfair Display', serif; color: var(--ouro-escuro); font-size: 17px; white-space: nowrap; }
+  .pr { display: block; margin-top: 2px; }
+  .nota { font-size: 11px; font-style: italic; color: var(--suave); }
+  .tab { width: 100%; border-collapse: collapse; }
+  .tab th { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--noite); padding: 2px 4px 6px; }
+  .tab th small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--suave); }
+  .tab td { border-top: 1px dashed var(--borda); padding: 5px 4px; font-size: 13.5px; font-weight: 800; color: var(--noite); }
+  .tab td + td { text-align: center; font-family: 'Playfair Display', serif; color: var(--ouro-escuro); font-size: 16px; }
+  .linha .desc { font-size: 12px; line-height: 1.4; }
   .info { font-size: 12.5px; font-weight: 800; color: var(--ouro-escuro); }
   .desc { font-size: 13px; line-height: 1.5; color: var(--suave); }
 
@@ -95,19 +107,23 @@
 <!-- 2. INFORMAÇÕES -->
 <section class="pag">
   <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Informações</span></div>
-  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Antes de encomendar</p><h2 class="secao">Como funcionam as encomendas</h2></div>
-  <div style="padding:0 32px;display:flex;flex-direction:column;gap:12px">
-    <div style="background:var(--noite);color:#fff;border-radius:18px;padding:22px">
-      <p style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)">Retirada</p>
-      <p style="font-family:'Playfair Display',serif;font-size:34px;line-height:1.05;margin-top:6px">Horário marcado</p>
-      <p style="font-size:14px;color:#D3D8E4;margin-top:6px;line-height:1.5">O horário de retirada é combinado com a gente pelo WhatsApp, na hora do pedido.</p>
+  <div class="cab" style="padding-bottom:10px"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Antes de encomendar</p><h2 class="secao" style="font-size:34px">Informações</h2></div>
+  <div style="padding:0 32px;display:flex;flex-direction:column;gap:8px">
+    <div style="background:var(--noite);color:#fff;border-radius:16px;padding:16px 18px">
+      <p style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro)">Retiradas com agendamento</p>
+      <p style="font-size:14px;margin-top:8px;line-height:1.45"><b style="font-family:'Playfair Display',serif;font-size:19px">30/12 · quarta-feira</b><br><span style="color:#D3D8E4">Das 13h às 18h</span></p>
+      <p style="font-size:14px;margin-top:8px;line-height:1.45"><b style="font-family:'Playfair Display',serif;font-size:19px">31/12 · quinta-feira</b><br><span style="color:#F3E7C6;font-weight:800">Retirada express das 7h às 8h</span> <span style="color:#D3D8E4">(antes dos bloqueios de trânsito)</span><br><span style="color:#D3D8E4">Retirada convencional das 11h às 15h</span></p>
+      <p style="font-size:12px;margin-top:8px;color:#F3E7C6;font-style:italic">Seja pontual e respeite o horário agendado.</p>
     </div>
-    <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
-      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5"><b style="color:var(--noite)">Pedido pelo WhatsApp</b><br>(47) 99148-9325</li>
-      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5"><b style="color:var(--noite)">Retirada na loja</b><br>Rua 3000, 445 · Centro · Balneário Camboriú - SC</li>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:7px">
+      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:12px;padding:9px 13px;font-size:12.5px;line-height:1.45"><b style="color:var(--noite)">Acesso à loja</b><br>Devido aos bloqueios de trânsito de Réveillon, programe seu deslocamento com antecedência.</li>
+      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:12px;padding:9px 13px;font-size:12.5px;line-height:1.45"><b style="color:var(--noite)">Pagamento</b><br>100% antecipado via Pix, no ato do pedido. Para cartão de crédito, consulte a taxa.</li>
+      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:12px;padding:9px 13px;font-size:12.5px;line-height:1.45"><b style="color:var(--noite)">Entrega e Uber</b><br>Não trabalhamos com entrega. Para retirada por Uber, o motorista deverá retirar a encomenda no interior da loja.</li>
+      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:12px;padding:9px 13px;font-size:12.5px;line-height:1.45"><b style="color:var(--noite)">Disponibilidade</b><br>Encomendas até atingirmos nossa capacidade de produção.</li>
+      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:12px;padding:9px 13px;font-size:12.5px;line-height:1.45"><b style="color:var(--noite)">Apresentações</b><br>Pesos aproximados e rendimentos sugeridos. Taça de acrílico inclusa no valor, com tampa e caixa para transporte.</li>
+      <li style="background:var(--branco);border:1px solid var(--borda);border-radius:12px;padding:9px 13px;font-size:12.5px;line-height:1.45"><b style="color:var(--noite)">Local de retirada</b><br>Rua 3000, nº 445, sala 1 · Centro · Balneário Camboriú - SC</li>
     </ul>
-    <div style="margin-top:4px;background:var(--ouro-claro);border-radius:14px;padding:14px 16px;font-size:14px;font-weight:700;color:var(--noite);text-align:center;line-height:1.5">Taças, travessas e salgados para a sua virada</div>
-    <a class="btn cheio grande" style="margin-top:6px" href="#" data-produto="">WAICON Fazer minha encomenda</a>
+    <a class="btn cheio" style="margin-top:2px;padding:12px 18px;font-size:14px" href="#" data-produto="">WAICON Fazer minha encomenda</a>
   </div>
   <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
 </section>
@@ -115,64 +131,78 @@
 <!-- 3. TAÇAS -->
 <section class="pag">
   <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Sobremesas</span></div>
-  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Para brindar o ano novo</p><h2 class="secao">Taças</h2></div>
-  <div class="linhas">
-    <div class="linha" style="height:228px">
+  <div class="cab" style="padding-bottom:10px"><p class="tag">Taça com tampa e caixa para transporte</p><h2 class="secao" style="font-size:34px">Sobremesas na taça</h2></div>
+  <div class="linhas" style="gap:9px">
+    <div class="linha" style="height:170px">
       <img src="img/taca-bombom-uva-1.jpg" alt="Taça bombom de uva">
       <div class="corpo">
-        <h3>Taça Bombom de Uva ou Morango</h3>
-        <p class="info">1,3 kg · serve 12 porções</p>
-        <p class="desc">Brigadeiro cremoso de chocolate branco, uva ou morangos frescos e ganache de chocolate meio amargo.</p>
+        <h3>Bombom de Uva ou Morango</h3>
+        <p class="desc">Chocolate branco, uvas ou morangos frescos e ganache meio amargo.</p>
+        <ul class="precos"><li><span>Taça<small>1,3 kg · 8 a 10 pessoas</small></span><b>R$ 220</b></li></ul>
         <a class="btn" href="#" data-produto="a Taça Bombom de Uva ou Morango">WAICON Encomendar</a>
       </div>
     </div>
-    <div class="linha" style="height:218px">
+    <div class="linha" style="height:170px">
       <img src="img/taca-nozes-supreme.jpg" alt="Taça nozes supreme">
       <div class="corpo">
-        <h3>Taça Nozes Supreme</h3>
-        <p class="info">1,3 kg · serve 12 porções</p>
-        <p class="desc">Brigadeiro cremoso de nozes, mousse de leite ninho e brigadeiro cremoso de doce de leite.</p>
+        <h3>Nozes Supreme</h3>
+        <p class="desc">Brigadeiro de nozes, mousse de Ninho e brigadeiro de doce de leite.</p>
+        <ul class="precos"><li><span>Taça<small>1,3 kg · 8 a 10 pessoas</small></span><b>R$ 260</b></li></ul>
         <a class="btn" href="#" data-produto="a Taça Nozes Supreme">WAICON Encomendar</a>
       </div>
     </div>
-    <div class="linha" style="height:248px">
+    <div class="linha" style="height:196px">
+      <img src="img/travessa-ouro-branco-1.jpg" alt="Ouro branco">
+      <div class="corpo">
+        <h3>Ouro Branco</h3>
+        <p class="desc">Chocolate branco, bombons Ouro Branco, mousse de Ninho e ganache meio amargo.</p>
+        <ul class="precos"><li><span>Taça<small>1,3 kg · 8 a 10 pessoas</small></span><b>R$ 220</b></li><li><span>Travessa<small>700 g · 4 a 5 pessoas</small></span><b>R$ 80</b></li></ul>
+        <a class="btn" href="#" data-produto="o Ouro Branco">WAICON Encomendar</a>
+      </div>
+    </div>
+    <div class="linha" style="height:196px">
       <img src="img/taca-ambrosia.jpg" alt="Taça ambrosia">
       <div class="corpo">
-        <h3>Taça Ambrosia</h3>
-        <p class="info">1,2 kg · serve 10 porções</p>
-        <p class="desc">Sobremesa tradicional feita com leite, ovos e açúcar, cozidos lentamente até formar uma textura macia e uma calda caramelizada, com um toque de canela.</p>
-        <a class="btn" href="#" data-produto="a Taça Ambrosia">WAICON Encomendar</a>
+        <h3>Ambrosia</h3>
+        <p class="desc">Doce tradicional à base de leite, ovos e açúcar, cozido lentamente com um toque de canela.</p>
+        <ul class="precos"><li><span>Taça<small>1,2 kg · 8 a 10 pessoas</small></span><b>R$ 160</b></li><li><span>Travessa<small>800 g · 5 pessoas</small></span><b>R$ 70</b></li></ul>
+        <a class="btn" href="#" data-produto="a Ambrosia">WAICON Encomendar</a>
       </div>
     </div>
   </div>
-  <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
+  <div class="rodape"><span>Rendimentos sugeridos · Pesos aproximados</span><span>Amor Doce</span></div>
 </section>
 
 <!-- 4. TRAVESSAS -->
 <section class="pag">
   <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Sobremesas</span></div>
-  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Travessas de 700 g</p><h2 class="secao">Sobremesas na travessa</h2><p class="sub">Ideais para levar para a virada. A taça bombom também vem na travessa, nos sabores uva e morango.</p></div>
+  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Aprox. 700 g · 4 a 5 pessoas</p><h2 class="secao">Sobremesas na travessa</h2><p class="sub">Do tamanho certo para levar para a virada.</p></div>
   <div class="grade">
-    <div class="mini"><img src="img/travessa-ouro-branco-2.jpg" alt="Travessa de ouro branco"><div class="corpo"><h3>Ouro branco</h3></div></div>
-    <div class="mini"><img src="img/travessa-abacaxi-com-coco.jpg" alt="Travessa de abacaxi com coco"><div class="corpo"><h3>Abacaxi com coco</h3></div></div>
-    <div class="mini"><img src="img/travessa-nozes-doce-de-leite-2.jpg" alt="Travessa de nozes e doce de leite"><div class="corpo"><h3>Nozes e doce de leite</h3></div></div>
-    <div class="mini"><img src="img/tacas-bombom-morango.jpg" alt="Bombom de morango"><div class="corpo"><h3>Bombom de uva ou morango</h3></div></div>
+    <div class="mini"><img src="img/travessa-bombom-uva.jpg" alt="Travessa bombom de uva"><div class="corpo"><h3>Bombom de Uva</h3><b class="pr">R$ 80</b></div></div>
+    <div class="mini"><img src="img/travessa-bombom-morango.jpg" alt="Travessa bombom de morango"><div class="corpo"><h3>Bombom de Morango</h3><b class="pr">R$ 80</b></div></div>
+    <div class="mini"><img src="img/travessa-nozes-doce-de-leite-2.jpg" alt="Travessa pavê de nozes"><div class="corpo"><h3>Pavê de Nozes</h3><b class="pr">R$ 90</b></div></div>
+    <div class="mini"><img src="img/travessa-abacaxi-com-coco.jpg" alt="Travessa coco com abacaxi"><div class="corpo"><h3>Coco com Abacaxi</h3><b class="pr">R$ 80</b></div></div>
   </div>
   <div style="padding:14px 32px 0"><a class="btn cheio" href="#" data-produto="uma travessa de sobremesa">WAICON Encomendar travessa</a></div>
-  <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
+  <div class="rodape"><span>Rendimentos sugeridos · Pesos aproximados</span><span>Amor Doce</span></div>
 </section>
 
 <!-- 5. EMPADÃO -->
 <section class="pag">
   <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Salgados</span></div>
-  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Para a ceia da virada</p><h2 class="secao">Empadão</h2></div>
+  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Sabores artesanais para compartilhar</p><h2 class="secao">Empadão</h2></div>
   <div class="destaque">
-    <img src="img/empadao.jpg" alt="Empadão" style="height:420px">
+    <img src="img/empadao.jpg" alt="Empadão" style="height:330px;object-position:center 45%">
     <div class="corpo">
-      <p class="info">Sabores</p>
-      <ul class="sabores"><li>Frango</li><li>Carne</li><li>Calabresa</li></ul>
-      <ul class="tamanhos" style="margin-top:4px"><li>700 g (5 fatias)</li><li>1,4 kg (10 fatias)</li></ul>
-      <a class="btn cheio" style="margin-top:6px" href="#" data-produto="o Empadão">WAICON Encomendar empadão</a>
+      <p class="desc">Massa amanteigada e quebradiça, com recheio generoso e acabamento dourado.</p>
+      <table class="tab"><tr><th></th><th>Pequeno<small>700 g · 5 fatias</small></th><th>Grande<small>1,4 kg · 10 fatias</small></th></tr>
+        <tr><td>Frango</td><td>R$ 70</td><td>R$ 140</td></tr>
+        <tr><td>Carne</td><td>R$ 70</td><td>R$ 140</td></tr>
+        <tr><td>Calabresa</td><td>R$ 70</td><td>R$ 140</td></tr>
+        <tr><td>Palmito</td><td>R$ 80</td><td>R$ 160</td></tr>
+        <tr><td>Camarão</td><td>R$ 100</td><td>R$ 200</td></tr>
+      </table>
+      <a class="btn cheio" style="margin-top:4px" href="#" data-produto="o Empadão">WAICON Encomendar empadão</a>
     </div>
   </div>
   <div class="rodape"><span>Menu de Ano Novo</span><span>Amor Doce</span></div>
@@ -181,22 +211,25 @@
 <!-- 6. TORTAS FRIAS -->
 <section class="pag">
   <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Salgados</span></div>
-  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Para a ceia da virada</p><h2 class="secao">Tortas frias</h2></div>
+  <div class="cab"><p class="enfeite">✦ ✦ ✦</p><p class="tag">Sabores artesanais para compartilhar</p><h2 class="secao">Tortas frias</h2></div>
   <div class="linhas">
     <div class="linha" style="height:330px">
       <img src="img/torta-fria-frango.jpg" alt="Torta fria de frango" style="width:200px">
       <div class="corpo">
         <h3>Torta Fria de Frango</h3>
-        <ul class="tamanhos" style="margin-top:4px"><li>5 fatias</li><li>10 fatias</li></ul>
+        <p class="desc">Camadas de pão intercaladas com recheio cremoso de frango desfiado e temperado.</p>
+        <ul class="precos"><li><span>5 fatias</span><b>R$ 90</b></li><li><span>10 fatias</span><b>R$ 180</b></li></ul>
         <a class="btn" href="#" data-produto="a Torta Fria de Frango">WAICON Encomendar</a>
       </div>
     </div>
     <div class="linha" style="height:330px">
       <img src="img/torta-fria-legumes.jpg" alt="Torta fria de legumes" style="width:200px">
       <div class="corpo">
-        <h3>Torta Fria de Legumes</h3>
-        <ul class="tamanhos" style="margin-top:4px"><li>5 fatias</li><li>10 fatias</li></ul>
-        <a class="btn" href="#" data-produto="a Torta Fria de Legumes">WAICON Encomendar</a>
+        <h3>Torta Fria de Legumes ou Atum</h3>
+        <p class="desc">Legumes: recheios cremosos de cenoura, beterraba e espinafre. Atum: recheio cremoso de atum.</p>
+        <p class="nota">Foto: versão de legumes</p>
+        <ul class="precos"><li><span>5 fatias</span><b>R$ 100</b></li><li><span>10 fatias</span><b>R$ 200</b></li></ul>
+        <a class="btn" href="#" data-produto="a Torta Fria de Legumes ou Atum">WAICON Encomendar</a>
       </div>
     </div>
   </div>
@@ -206,12 +239,12 @@
 <!-- 7. MOUSSES -->
 <section class="pag">
   <div class="topo"><img src="img/logo-cor-champanhe.jpg" alt=""><span>Salgados</span></div>
-  <div class="cab" style="padding-bottom:10px"><p class="tag">Ideal para servir de entrada</p><h2 class="secao" style="font-size:34px">Mousse Salgada de Atum</h2></div>
+  <div class="cab" style="padding-bottom:10px"><p class="tag">Ideal para servir como entrada</p><h2 class="secao" style="font-size:34px">Mousse Salgada de Atum</h2></div>
   <div class="destaque">
     <img src="img/mousse-salgada-atum.jpg" alt="Mousse salgada de atum" style="height:300px">
     <div class="corpo">
-      <p class="desc">Ideal para servir de entrada ou com torradinhas.</p>
-      <ul class="tamanhos"><li>Mousse inteira</li></ul>
+      <p class="desc">Mousse de atum de textura leve e cremosa. Ideal para servir como entrada, com torradinhas.</p>
+      <ul class="precos"><li><span>Inteira<small>8 porções</small></span><b>R$ 180</b></li></ul>
       <a class="btn cheio" href="#" data-produto="a Mousse Salgada de Atum inteira">WAICON Encomendar mousse inteira</a>
     </div>
   </div>
@@ -220,7 +253,7 @@
       <img src="img/mousse-atum-individual.jpg" alt="Mousse de atum individual">
       <div class="corpo">
         <h3>Mousse de Atum Individual</h3>
-        <p class="info">Peso aprox. 120 g · 1 porção</p>
+        <ul class="precos"><li><span>Individual<small>aprox. 120 g</small></span><b>R$ 25</b></li></ul>
         <a class="btn" href="#" data-produto="a Mousse de Atum Individual">WAICON Encomendar</a>
       </div>
     </div>
@@ -235,10 +268,11 @@
     <img src="img/logo-branca-noite.jpg" alt="Amor Doce" style="height:64px">
     <p class="tag" style="margin-top:8px">Ano Novo 2027</p>
     <h2 style="font-size:40px;line-height:1.1">Comece o ano com <em style="color:var(--ouro-claro);font-weight:600">Amor Doce</em> na mesa</h2>
-    <p style="font-size:15px;color:#D3D8E4;line-height:1.6">Fale com a gente pelo WhatsApp, escolha suas delícias e combine o horário de retirada.</p>
+    <p style="font-size:15px;color:#D3D8E4;line-height:1.6">Fale com a gente pelo WhatsApp, escolha suas delícias e agende o horário de retirada.</p>
     <a class="btn ouro grande" style="margin-top:8px" href="#" data-produto="">WAICON Fazer minha encomenda</a>
     <div style="margin-top:22px;font-size:13.5px;line-height:1.7;color:#C3CADA">
-      Rua 3000, 445 · Centro · Balneário Camboriú - SC<br>
+      Retiradas 30/12 e 31/12 com horário agendado<br>
+      Rua 3000, nº 445, sala 1 · Centro · Balneário Camboriú - SC<br>
       WhatsApp (47) 99148-9325 · <a href="https://www.instagram.com/amordocebc/" style="color:var(--ouro-claro)">@amordocebc</a><br>
       <a href="https://www.amordocebc.com.br/ano-novo/" style="color:var(--ouro-claro)">Ver o cardápio no site</a>
     </div>

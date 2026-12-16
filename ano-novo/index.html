@@ -160,6 +160,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .trav img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 60%; }
   .trav div { padding: 12px 14px; font-weight: 800; font-size: 15px; }
 
+
+  /* preços */
+  .precos { list-style: none; border-top: 1px dashed var(--borda); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .precos li { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; font-weight: 800; color: var(--noite); }
+  .precos li small { display: block; font-size: 13px; font-weight: 600; color: var(--suave); margin-top: 1px; }
+  .precos b, .tabela-precos td + td { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--ouro-escuro); font-size: 1.3rem; white-space: nowrap; }
+  .foto-nota { font-size: 12.5px; color: var(--suave); font-style: italic; margin-top: -4px; }
+  .tabela-precos { width: 100%; border-collapse: collapse; border-top: 1px dashed var(--borda); }
+  .tabela-precos th { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--noite); padding: 12px 4px 8px; text-align: center; vertical-align: bottom; }
+  .tabela-precos th:first-child, .tabela-precos td:first-child { text-align: left; }
+  .tabela-precos th small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--suave); }
+  .tabela-precos td { padding: 8px 4px; line-height: 1.3; border-top: 1px solid var(--borda); font-size: 15px; font-weight: 700; text-align: center; }
+  .tabela-precos td + td { font-size: 1.1rem; }
+  .nota-rend { text-align: center; font-size: 13.5px; color: var(--suave); margin-top: 18px; }
+  .trav div { display: flex; flex-direction: column; gap: 4px; }
+  .trav div strong { font-size: 15.5px; }
+  .trav div span { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.72); line-height: 1.4; }
+  .trav div b { font-family: 'Playfair Display', serif; color: var(--ouro-claro); font-size: 1.25rem; margin-top: 2px; }
+  .como-caixa.uma { grid-template-columns: 1fr; gap: 30px; }
+  .como-caixa.uma .como-cab { text-align: center; max-width: 640px; margin: 0 auto; }
+  .como-caixa.uma .regras { grid-template-columns: 1fr 1fr; }
+  .regras li.destaque { grid-column: 1 / -1; background: var(--noite); color: rgba(255,255,255,0.85); }
+  .regras li.destaque strong { color: var(--ouro-claro); }
+  .regras li.destaque svg { stroke: var(--ouro); }
+  .regras .dia { display: block; margin-top: 6px; font-weight: 600; }
+  .regras .dia b { color: #fff; margin-right: 6px; }
+  .regras li.destaque em { display: block; margin-top: 8px; font-size: 14px; color: var(--ouro-claro); }
+  .como-botao { justify-content: center; }
+
   /* como funciona */
   .como { padding: 80px 0; }
   .como-caixa { background: var(--branco); border: 1px solid var(--borda); border-radius: 28px; padding: 52px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 44px; align-items: center; }
@@ -254,6 +283,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .tamanhos li { font-size: 14px; }
     .card .btn { padding: 11px 12px; font-size: 14px; }
     .sabores li { font-size: 12px; padding: 4px 9px; }
+    .card-emp { flex-direction: column; }
+    .card-emp .card-foto { width: 100%; aspect-ratio: 16 / 9; }
+    .card-emp .card-foto img { object-position: center 45%; }
+    .tabela-precos th, .tabela-precos td { padding-left: 2px; padding-right: 2px; }
+    .tabela-precos td { font-size: 13.5px; }
+    .tabela-precos td + td { font-size: 1rem; }
+    .tabela-precos th small { font-size: 10.5px; }
+    .precos li { font-size: 14px; }
+    .precos b { font-size: 1.15rem; }
+    .como-caixa.uma .regras { grid-template-columns: 1fr; }
+    .trav div span { display: none; }
     .secao { padding: 56px 0 12px; }
     .secao-cab { margin-bottom: 28px; }
     .revelar { transform: translateY(12px); transition-duration: .45s; }
@@ -272,7 +312,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<div class="faixa">Encomendas de Ano Novo abertas · Retirada com horário marcado</div>
+<div class="faixa">Encomendas de Réveillon abertas · Retiradas dias <b>30/12</b> e <b>31/12</b> com horário agendado</div>
 
 <nav>
   <div class="wrap nav-in">
@@ -280,7 +320,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <ul class="nav-links" id="navLinks">
       <li><a href="#sobremesas">Sobremesas</a></li>
       <li><a href="#salgados">Salgados</a></li>
-      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#como-funciona">Informações</a></li>
       <li><a href="Menu_Ano_Novo_Amor_Doce_2026.pdf" download class="btn btn-contorno-escuro btn-sm nav-baixar"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Baixar cardápio</a></li>
       <li><a href="#" class="btn btn-noite btn-sm js-wa" data-produto="">Encomendar</a></li>
     </ul>
@@ -296,7 +336,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div>
       <p class="tag">Réveillon em Balneário Camboriú</p>
       <h1>Menu de Ano Novo <em>Amor Doce</em></h1>
-      <p class="lead">Taças de sobremesa, travessas e salgados para a sua virada. Tudo feito à mão, para retirar na loja com horário marcado.</p>
+      <p class="lead">Taças de sobremesa, travessas e salgados para a sua virada. Tudo feito à mão, para retirar na loja com horário agendado.</p>
       <div class="hero-botoes">
         <a href="#" class="btn btn-ouro btn-lg js-wa" data-produto="">
           <svg viewBox="0 0 24 24"><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.788.475 3.47 1.302 4.924L2 22l5.232-1.278A9.947 9.947 0 0012.001 22C17.523 22 22 17.522 22 12.001 22 6.478 17.523 2 12.001 2zm4.994 13.986c-.214.601-1.246 1.147-1.714 1.196-.424.044-.96.063-1.549-.097-.358-.1-.817-.234-1.401-.457-2.458-.961-4.059-3.405-4.184-3.563-.122-.158-.991-1.316-.991-2.509 0-1.194.625-1.782.846-2.026.222-.244.483-.304.644-.304.16 0 .322.001.464.008.148.007.348-.056.545.416.203.486.689 1.677.749 1.8.061.123.1.267.02.43-.08.162-.122.263-.241.405-.12.142-.252.317-.359.424-.12.119-.245.25-.105.49.14.242.622 1.027 1.335 1.664.917.817 1.69 1.069 1.932 1.19.242.12.383.1.524-.06.142-.162.609-.71.77-.954.162-.243.325-.202.547-.122.222.08 1.41.666 1.652.787.243.122.402.182.463.283.06.102.06.588-.154 1.189z"/></svg>
@@ -304,8 +344,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </a>
       </div>
       <ul class="hero-pontos">
-        <li>Retirada com horário marcado</li>
-        <li>Horário a combinar pelo WhatsApp</li>
+        <li>Retiradas 30/12 e 31/12</li>
+        <li>Horário agendado</li>
         <li>Loja no Centro de BC</li>
       </ul>
     </div>
@@ -322,7 +362,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><a href="#sobremesas">Sobremesas</a></li>
     <li><a href="#travessas">Travessas</a></li>
     <li><a href="#salgados">Salgados</a></li>
-    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#como-funciona">Informações</a></li>
   </ul>
 </div>
 
@@ -331,54 +371,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="secao-cab revelar">
       <div class="enfeite">✦</div>
-      <p class="tag">Para brindar o ano novo</p>
+      <p class="tag">Para adoçar a chegada de um novo ano</p>
       <h2>Sobremesas</h2>
-      <p>Taças para servir a família toda e travessas de 700 g para levar para a virada.</p>
+      <p>Na taça, para servir a família toda, ou na travessa, para levar para a virada. Taça de acrílico com tampa e caixa para transporte.</p>
     </div>
     <div class="grade">
       <article class="card revelar">
         <div class="card-foto"><img src="img/taca-bombom-uva-1.jpg" alt="Taça bombom de uva" loading="lazy"></div>
         <div class="card-corpo">
-          <h3>Taça Bombom de Uva ou Morango</h3>
-          <p class="info">1,3 kg · serve 12 porções</p>
-          <p class="desc">Brigadeiro cremoso de chocolate branco, uva ou morangos frescos e ganache de chocolate meio amargo.</p>
-          <a href="#" class="btn btn-noite js-wa" data-produto="a Taça Bombom de Uva ou Morango">Encomendar</a>
+          <h3>Bombom de Uva</h3>
+          <p class="desc">Brigadeiro cremoso de chocolate branco, uvas frescas e ganache de chocolate meio amargo.</p>
+          <ul class="precos"><li><span>Taça<small>Aprox. 1,3 kg · 8 a 10 pessoas</small></span><b>R$ 220</b></li><li><span>Travessa<small>Aprox. 700 g · 4 a 5 pessoas</small></span><b>R$ 80</b></li></ul>
+          <a href="#" class="btn btn-noite js-wa" data-produto="o Bombom de Uva">Encomendar</a>
+        </div>
+      </article>
+      <article class="card revelar">
+        <div class="card-foto"><img src="img/tacas-bombom-morango.jpg" alt="Taças bombom de morango" loading="lazy"></div>
+        <div class="card-corpo">
+          <h3>Bombom de Morango</h3>
+          <p class="desc">Brigadeiro cremoso de chocolate branco, morangos frescos e ganache de chocolate meio amargo.</p>
+          <ul class="precos"><li><span>Taça<small>Aprox. 1,3 kg · 8 a 10 pessoas</small></span><b>R$ 220</b></li><li><span>Travessa<small>Aprox. 700 g · 4 a 5 pessoas</small></span><b>R$ 80</b></li></ul>
+          <a href="#" class="btn btn-noite js-wa" data-produto="o Bombom de Morango">Encomendar</a>
         </div>
       </article>
       <article class="card revelar">
         <div class="card-foto"><img src="img/taca-nozes-supreme.jpg" alt="Taça nozes supreme" loading="lazy"></div>
         <div class="card-corpo">
-          <h3>Taça Nozes Supreme</h3>
-          <p class="info">1,3 kg · serve 12 porções</p>
-          <p class="desc">Camadas de brigadeiro cremoso de nozes, mousse de leite ninho e brigadeiro cremoso de doce de leite.</p>
+          <h3>Nozes Supreme</h3>
+          <p class="desc">Camadas de brigadeiro cremoso de nozes, mousse de Ninho e brigadeiro cremoso de doce de leite.</p>
+          <ul class="precos"><li><span>Taça<small>Aprox. 1,3 kg · 8 a 10 pessoas</small></span><b>R$ 260</b></li></ul>
           <a href="#" class="btn btn-noite js-wa" data-produto="a Taça Nozes Supreme">Encomendar</a>
+        </div>
+      </article>
+      <article class="card revelar">
+        <div class="card-foto"><img src="img/travessa-ouro-branco-1.jpg" alt="Travessa de ouro branco" loading="lazy"></div>
+        <div class="card-corpo">
+          <h3>Ouro Branco</h3>
+          <p class="desc">Brigadeiro cremoso de chocolate branco, bombons Ouro Branco e mousse de Ninho, finalizado com ganache de chocolate meio amargo e bombons.</p>
+          <p class="foto-nota">Foto: versão na travessa</p>
+          <ul class="precos"><li><span>Taça<small>Aprox. 1,3 kg · 8 a 10 pessoas</small></span><b>R$ 220</b></li><li><span>Travessa<small>Aprox. 700 g · 4 a 5 pessoas</small></span><b>R$ 80</b></li></ul>
+          <a href="#" class="btn btn-noite js-wa" data-produto="o Ouro Branco">Encomendar</a>
         </div>
       </article>
       <article class="card revelar">
         <div class="card-foto"><img src="img/taca-ambrosia.jpg" alt="Taça ambrosia" loading="lazy"></div>
         <div class="card-corpo">
-          <h3>Taça Ambrosia</h3>
-          <p class="info">1,2 kg · serve 10 porções</p>
-          <p class="desc">Sobremesa tradicional feita com leite, ovos e açúcar, cozidos lentamente até formar uma textura macia e uma calda caramelizada, com um toque de canela.</p>
-          <a href="#" class="btn btn-noite js-wa" data-produto="a Taça Ambrosia">Encomendar</a>
+          <h3>Ambrosia</h3>
+          <p class="desc">Tradicional doce à base de leite, ovos e açúcar, cozido lentamente com um toque de canela.</p>
+          <p class="foto-nota">Foto: versão na taça</p>
+          <ul class="precos"><li><span>Taça<small>Aprox. 1,2 kg · 8 a 10 pessoas</small></span><b>R$ 160</b></li><li><span>Travessa<small>Aprox. 800 g · 5 pessoas</small></span><b>R$ 70</b></li></ul>
+          <a href="#" class="btn btn-noite js-wa" data-produto="a Ambrosia">Encomendar</a>
         </div>
       </article>
     </div>
 
     <div class="travessas ceu revelar" id="travessas">
       <div>
-        <p class="tag">Travessas de 700 g</p>
+        <p class="tag">Aprox. 700 g · 4 a 5 pessoas</p>
         <h3>Sobremesas na travessa</h3>
-        <p>Ideais para levar para a virada. A taça bombom também vem na travessa, nos sabores uva e morango.</p>
+        <p>Do tamanho certo para levar para a virada.</p>
         <a href="#" class="btn btn-ouro js-wa" data-produto="uma travessa de sobremesa" style="padding:13px 24px">Encomendar travessa</a>
       </div>
       <div class="trav-lista">
-        <div class="trav"><img src="img/travessa-ouro-branco-2.jpg" alt="Travessa de ouro branco" loading="lazy"><div>Ouro branco</div></div>
-        <div class="trav"><img src="img/travessa-abacaxi-com-coco.jpg" alt="Travessa de abacaxi com coco" loading="lazy"><div>Abacaxi com coco</div></div>
-        <div class="trav"><img src="img/travessa-nozes-doce-de-leite-2.jpg" alt="Travessa de nozes e doce de leite" loading="lazy"><div>Nozes e doce de leite</div></div>
-        <div class="trav"><img src="img/tacas-bombom-morango.jpg" alt="Bombom de morango" loading="lazy"><div>Bombom de uva ou morango</div></div>
+        <div class="trav"><img src="img/travessa-bombom-uva.jpg" alt="Travessa bombom de uva" loading="lazy"><div><strong>Bombom de Uva</strong><span>Chocolate branco, uvas frescas e ganache meio amargo.</span><b>R$ 80</b></div></div>
+        <div class="trav"><img src="img/travessa-bombom-morango.jpg" alt="Travessa bombom de morango" loading="lazy"><div><strong>Bombom de Morango</strong><span>Chocolate branco, morangos frescos e ganache meio amargo.</span><b>R$ 80</b></div></div>
+        <div class="trav"><img src="img/travessa-nozes-doce-de-leite-2.jpg" alt="Travessa pavê de nozes" loading="lazy"><div><strong>Pavê de Nozes</strong><span>Brigadeiro de doce de leite com nozes e biscoito champanhe.</span><b>R$ 90</b></div></div>
+        <div class="trav"><img src="img/travessa-abacaxi-com-coco.jpg" alt="Travessa coco com abacaxi" loading="lazy"><div><strong>Coco com Abacaxi</strong><span>Brigadeiro de coco e de chocolate branco, abacaxi e mousse de Ninho.</span><b>R$ 80</b></div></div>
       </div>
     </div>
+    <p class="nota-rend">Rendimentos sugeridos · Pesos aproximados</p>
   </div>
 </section>
 
@@ -387,17 +448,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="secao-cab revelar">
       <div class="enfeite">✦</div>
-      <p class="tag">Para a ceia da virada</p>
+      <p class="tag">Sabores artesanais para compartilhar</p>
       <h2>Salgados</h2>
-      <p>Empadão, tortas frias e mousse salgada para completar a mesa.</p>
+      <p>Empadão, tortas frias e mousse salgada para completar a mesa da virada.</p>
     </div>
     <div class="grade">
-      <article class="card revelar">
+      <article class="card revelar card-emp">
         <div class="card-foto"><img src="img/empadao.jpg" alt="Empadão" loading="lazy"></div>
         <div class="card-corpo">
           <h3>Empadão</h3>
-          <ul class="sabores"><li>Frango</li><li>Carne</li><li>Calabresa</li></ul>
-          <ul class="tamanhos"><li>700 g (5 fatias)</li><li>1,4 kg (10 fatias)</li></ul>
+          <p class="desc">Massa amanteigada e quebradiça, com recheio generoso e acabamento dourado.</p>
+          <table class="tabela-precos"><thead><tr><th>Sabor</th><th>Pequeno<small>700 g · 5 fatias</small></th><th>Grande<small>1,4 kg · 10 fatias</small></th></tr></thead><tbody>
+            <tr><td>Frango, carne ou calabresa</td><td>R$ 70</td><td>R$ 140</td></tr>
+            <tr><td>Palmito</td><td>R$ 80</td><td>R$ 160</td></tr>
+            <tr><td>Camarão</td><td>R$ 100</td><td>R$ 200</td></tr>
+          </tbody></table>
           <a href="#" class="btn btn-noite js-wa" data-produto="o Empadão">Encomendar</a>
         </div>
       </article>
@@ -405,33 +470,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="card-foto"><img src="img/torta-fria-frango.jpg" alt="Torta fria de frango" loading="lazy"></div>
         <div class="card-corpo">
           <h3>Torta Fria de Frango</h3>
-          <ul class="tamanhos"><li>5 fatias</li><li>10 fatias</li></ul>
+          <p class="desc">Camadas de pão intercaladas com recheio cremoso de frango desfiado e temperado.</p>
+          <ul class="precos"><li><span>5 fatias</span><b>R$ 90</b></li><li><span>10 fatias</span><b>R$ 180</b></li></ul>
           <a href="#" class="btn btn-noite js-wa" data-produto="a Torta Fria de Frango">Encomendar</a>
         </div>
       </article>
       <article class="card revelar">
         <div class="card-foto"><img src="img/torta-fria-legumes.jpg" alt="Torta fria de legumes" loading="lazy"></div>
         <div class="card-corpo">
-          <h3>Torta Fria de Legumes</h3>
-          <ul class="tamanhos"><li>5 fatias</li><li>10 fatias</li></ul>
-          <a href="#" class="btn btn-noite js-wa" data-produto="a Torta Fria de Legumes">Encomendar</a>
+          <h3>Torta Fria de Legumes ou Atum</h3>
+          <p class="desc">Legumes: camadas de pão com recheios cremosos de cenoura, beterraba e espinafre. Atum: camadas de pão com recheio cremoso de atum.</p>
+          <p class="foto-nota">Foto: versão de legumes</p>
+          <ul class="precos"><li><span>5 fatias</span><b>R$ 100</b></li><li><span>10 fatias</span><b>R$ 200</b></li></ul>
+          <a href="#" class="btn btn-noite js-wa" data-produto="a Torta Fria de Legumes ou Atum">Encomendar</a>
         </div>
       </article>
       <article class="card revelar">
         <div class="card-foto"><img src="img/mousse-salgada-atum.jpg" alt="Mousse salgada de atum" loading="lazy"></div>
         <div class="card-corpo">
           <h3>Mousse Salgada de Atum</h3>
-          <p class="desc">Ideal para servir de entrada ou com torradinhas.</p>
-          <ul class="tamanhos"><li>Inteira</li></ul>
-          <a href="#" class="btn btn-noite js-wa" data-produto="a Mousse Salgada de Atum">Encomendar</a>
+          <p class="desc">Mousse de atum de textura leve e cremosa. Ideal para servir como entrada, com torradinhas.</p>
+          <ul class="precos"><li><span>Inteira<small>8 porções</small></span><b>R$ 180</b></li></ul>
+          <a href="#" class="btn btn-noite js-wa" data-produto="a Mousse Salgada de Atum inteira">Encomendar</a>
         </div>
       </article>
       <article class="card revelar">
         <div class="card-foto"><img src="img/mousse-atum-individual.jpg" alt="Mousse de atum individual" loading="lazy"></div>
         <div class="card-corpo">
           <h3>Mousse de Atum Individual</h3>
-          <p class="desc">Aproximadamente 120 g, 1 porção.</p>
-          <ul class="tamanhos"><li>Porção individual</li></ul>
+          <p class="desc">A mesma mousse de atum, em porção individual.</p>
+          <ul class="precos"><li><span>Individual<small>Aprox. 120 g · 1 porção</small></span><b>R$ 25</b></li></ul>
           <a href="#" class="btn btn-noite js-wa" data-produto="a Mousse de Atum Individual">Encomendar</a>
         </div>
       </article>
@@ -442,21 +510,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- COMO FUNCIONA -->
 <section class="como" id="como-funciona">
   <div class="wrap">
-    <div class="como-caixa revelar">
-      <div>
+    <div class="como-caixa uma revelar">
+      <div class="como-cab">
         <p class="tag">Antes de encomendar</p>
-        <h2>Como funcionam as encomendas de Ano Novo</h2>
-        <p>Faça seu pedido pelo WhatsApp e combine com a gente o melhor horário para retirar.</p>
-        <div class="hero-botoes">
-          <a href="#" class="btn btn-noite btn-lg js-wa" data-produto="">Fazer minha encomenda</a>
-        </div>
+        <h2>Informações das encomendas de Réveillon</h2>
+        <p>Faça seu pedido pelo WhatsApp e agende o seu horário de retirada.</p>
       </div>
-      <div>
-        <ul class="regras">
-          <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.08 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg><div><strong>Pedido pelo WhatsApp</strong>(47) 99148-9325</div></li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><strong>Horário marcado</strong>A retirada é com horário agendado, a combinar com a gente.</div></li>
-          <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Retirada na loja</strong>Rua 3000, 445 · Centro · Balneário Camboriú</div></li>
-        </ul>
+      <ul class="regras">
+        <li class="destaque"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><strong>Retiradas com agendamento</strong>
+          <span class="dia"><b>30/12 · quarta-feira</b> das 13h às 18h</span>
+          <span class="dia"><b>31/12 · quinta-feira</b> Retirada express das 7h às 8h, antes dos bloqueios de trânsito. Retirada convencional das 11h às 15h.</span>
+          <em>Seja pontual e respeite o horário agendado.</em></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 17h14M6 17l1.5-6h9L18 17M8 11l1-4h6l1 4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg><div><strong>Acesso à loja</strong>Devido aos bloqueios de trânsito de Réveillon, programe seu deslocamento com antecedência.</div></li>
+        <li><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><div><strong>Pagamento</strong>100% antecipado via Pix, no ato do pedido. Para cartão de crédito, consulte a taxa.</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Entrega e Uber</strong>Não trabalhamos com entrega. Para retirada por Uber, o motorista deverá retirar a encomenda no interior da loja.</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/></svg><div><strong>Disponibilidade</strong>Encomendas até atingirmos nossa capacidade de produção.</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><div><strong>Apresentações</strong>Pesos aproximados e rendimentos sugeridos. Taça de acrílico inclusa no valor, com tampa e caixa para transporte.</div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Local de retirada</strong>Rua 3000, nº 445, sala 1 · Centro · Balneário Camboriú - SC</div></li>
+      </ul>
+      <div class="hero-botoes como-botao">
+        <a href="#" class="btn btn-noite btn-lg js-wa" data-produto="">Fazer minha encomenda</a>
       </div>
     </div>
   </div>
@@ -466,7 +539,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cta-final ceu">
   <p class="tag">Ano Novo 2027</p>
   <h2>Comece o ano com <em>Amor Doce</em> na mesa</h2>
-  <p>Fale com a gente pelo WhatsApp, escolha suas delícias e combine o horário de retirada.</p>
+  <p>Fale com a gente pelo WhatsApp, escolha suas delícias e agende o horário de retirada.</p>
   <a href="#" class="btn btn-ouro btn-lg js-wa" data-produto="">
     <svg viewBox="0 0 24 24"><path d="M12.001 2C6.478 2 2 6.478 2 12.001c0 1.788.475 3.47 1.302 4.924L2 22l5.232-1.278A9.947 9.947 0 0012.001 22C17.523 22 22 17.522 22 12.001 22 6.478 17.523 2 12.001 2zm4.994 13.986c-.214.601-1.246 1.147-1.714 1.196-.424.044-.96.063-1.549-.097-.358-.1-.817-.234-1.401-.457-2.458-.961-4.059-3.405-4.184-3.563-.122-.158-.991-1.316-.991-2.509 0-1.194.625-1.782.846-2.026.222-.244.483-.304.644-.304.16 0 .322.001.464.008.148.007.348-.056.545.416.203.486.689 1.677.749 1.8.061.123.1.267.02.43-.08.162-.122.263-.241.405-.12.142-.252.317-.359.424-.12.119-.245.25-.105.49.14.242.622 1.027 1.335 1.664.917.817 1.69 1.069 1.932 1.19.242.12.383.1.524-.06.142-.162.609-.71.77-.954.162-.243.325-.202.547-.122.222.08 1.41.666 1.652.787.243.122.402.182.463.283.06.102.06.588-.154 1.189z"/></svg>
     Quero fazer minha encomenda
@@ -480,8 +553,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="tag">Onde retirar</p>
       <h2>Nossa loja no Centro de BC</h2>
       <ul class="loja-infos">
-        <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Endereço</strong><span>Rua 3000, 445 · Centro · Balneário Camboriú - SC</span></div></li>
-        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><strong>Retirada de Ano Novo</strong><span>Com horário marcado, a combinar</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><div><strong>Endereço</strong><span>Rua 3000, nº 445, sala 1 · Centro · Balneário Camboriú - SC</span></div></li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><strong>Retirada de Ano Novo</strong><span>30/12 das 13h às 18h · 31/12 das 7h às 8h (express) e das 11h às 15h, com horário agendado</span></div></li>
         <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.08 1.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14z"/></svg><div><strong>WhatsApp</strong><span>(47) 99148-9325 · Encomendas e dúvidas</span></div></li>
       </ul>
       <div class="redes">
