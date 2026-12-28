@@ -311,7 +311,7 @@ def meta_tables_period(df, p, img_dir):
 def meta_tables(df, img_dir):
     hoje=pd.Timestamp(date.today()); ontem=hoje-pd.Timedelta(days=1)
     result={"lct":{},"all":{}}
-    period_ranges={"1":(ontem,ontem),"7":(hoje-pd.Timedelta(days=6),hoje),
+    period_ranges={"h":(hoje,hoje),"1":(ontem,ontem),"7":(hoje-pd.Timedelta(days=6),hoje),
         "14":(hoje-pd.Timedelta(days=13),hoje),"30":(hoje-pd.Timedelta(days=29),hoje),"all":(None,None)}
     for key,subset in [("lct",df[df["is_lct"]]),("all",df)]:
         for pname,(start,end) in period_ranges.items():
@@ -662,7 +662,7 @@ def meta_weekday(df):
     """Padrão por dia da semana (seg→dom): média diária de invest. e conversas + custo/conv.
     Só conta dias com investimento, para dias sem campanha rodando não puxarem a média."""
     day=df.groupby("date").agg(spend=("spend","sum"),leads=("leads","sum")).reset_index()
-    day=day[day["spend"]>0]
+    day=day[(day["spend"]>0)&(day["date"]<pd.Timestamp(date.today()))]  # hoje é parcial, fica fora da média
     if day.empty: return {}
     fim=day["date"].max(); out={}
     for key,dias in [("28",28),("90",90),("180",180),("365",365),("all",None)]:

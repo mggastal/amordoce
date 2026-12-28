@@ -394,6 +394,7 @@ details.filter-highlight[open] .filter-arrow{transform:rotate(180deg);}
     </div>
     <div class="topbar-r">
       <div class="period-bar">
+        <button class="pb" onclick="setPeriod(1,this,true)">Hoje</button>
         <button class="pb" onclick="setPeriod(1,this)">Ontem</button>
         <button class="pb" onclick="setPeriod(7,this)">7d</button>
         <button class="pb" onclick="setPeriod(14,this)">14d</button>
@@ -729,7 +730,7 @@ const CPM_BOM = null;
 const CPM_MEDIO = null;
 
 // ═══ ESTADO ═══
-let filtroLct=true, periodDays=30, dateI=null, dateF=null, showLabels=true, labelSize=8;
+let filtroLct=true, periodDays=30, soHoje=false, dateI=null, dateF=null, showLabels=true, labelSize=8;
 let chartMode='conversoes';
 let metaView='dia'; // 'dia' | 'sem' | 'mes'
 let diarioView='dia';
@@ -759,8 +760,8 @@ function periodoAtual(){
     return {ini, fim};
   }
   if(periodDays===0) return null; // "Tudo"
-  // fim sempre = ontem (D-1), todos os períodos incluindo "Ontem"
-  const fim=getOntem();
+  // fim = hoje (parcial), menos no botão "Ontem"
+  const fim=getFim();
   const ini=new Date(fim);
   ini.setDate(ini.getDate()-(periodDays-1));
   ini.setHours(0,0,0,0);
@@ -875,6 +876,17 @@ function getOntem(){
   return d;
 }
 
+// Último dia do período: hoje (dados parciais), exceto quando o botão é "Ontem"
+function getFim(){
+  if(periodDays===1&&!soHoje) return getOntem();
+  const d=new Date(); d.setHours(23,59,59,999); return d;
+}
+// As tabelas pré-calculadas de "Hoje" só valem se o dash foi gerado hoje
+function geradoHoje(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return DATA_GERACAO===`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+
 // Converte "dd/mm" do array de dias para Date usando ano correto
 function parseDayStr(s){
   const parts=s.split('/');
@@ -910,8 +922,8 @@ function applyPeriod(daily){
   let idxs=days.map((_,i)=>i);
 
   if(periodDays>0){
-    // fim = sempre ontem (D-1), para todos os períodos
-    const fim=getOntem();
+    // fim = hoje (parcial), menos no botão "Ontem"
+    const fim=getFim();
     const inicio=new Date(fim);
     inicio.setDate(inicio.getDate()-(periodDays-1));
     inicio.setHours(0,0,0,0);
@@ -1360,7 +1372,7 @@ function getPeriodKey(){
 function calcTableFromRaw(){
   if(!META_RAW_CAMP?.length) return null;
   // Filtrar raw pelo período atual
-  const fimRaw=getOntem(); // sempre D-1 do browser
+  const fimRaw=getFim();
   const filtered=META_RAW_CAMP.filter(r=>{
     if(filtroLct && !r.lct) return false;
     const dt=parseDayStr(r.d);
@@ -1438,7 +1450,9 @@ function getMT(){
   const key=getPeriodKey();
   let base_mt;
   // Para "ontem" (key='1') sempre usar raw — garante que não inclui hoje
-  if(key && key!=='1'){
+  if(soHoje && key==='1' && geradoHoje() && (filtroLct?META_TABLES?.lct:META_TABLES?.all)?.['h']){
+    base_mt=(filtroLct?META_TABLES.lct:META_TABLES.all)['h']; // números reais de cada anúncio hoje
+  } else if(key && key!=='1'){
     const base=filtroLct?META_TABLES?.lct:META_TABLES?.all;
     if(!base) return null;
     base_mt=base[key]||base['all']||null;
@@ -1471,7 +1485,7 @@ function filterBdRaw(rawArr, keyFn){
     }
     const dt=parseDayStr(r.d);
     if(periodDays>0){
-      const fimBD=getOntem();
+      const fimBD=getFim();
       const ini=new Date(fimBD); ini.setDate(ini.getDate()-(periodDays-1)); ini.setHours(0,0,0,0);
       if(dt<ini||dt>fimBD) return false;
     }
@@ -2293,7 +2307,7 @@ function getGooglePeriodData(){
   const filtered=GOOGLE_RAW.filter(r=>{
     const dt=parseDayStr(r.d);
     if(periodDays>0){
-      const fim=getOntem();
+      const fim=getFim();
       const ini=new Date(fim); ini.setDate(ini.getDate()-(periodDays-1)); ini.setHours(0,0,0,0);
       if(dt<ini||dt>fim) return false;
     }
@@ -2346,7 +2360,7 @@ function renderGoogle(){
     const filtered=GOOGLE_RAW.filter(r=>{
       const dt=parseDayStr(r.d);
       if(periodDays>0){
-        const fim=getOntem();
+        const fim=getFim();
         const ini=new Date(fim); ini.setDate(ini.getDate()-(periodDays-1)); ini.setHours(0,0,0,0);
         if(dt<ini||dt>fim) return false;
       }
@@ -2844,8 +2858,8 @@ function renderGoogleHist(){
 }
 
 // ═══ CONTROLES ═══
-function setPeriod(days,btn){
-  periodDays=days; dateI=null; dateF=null;
+function setPeriod(days,btn,hoje=false){
+  periodDays=days; soHoje=hoje; dateI=null; dateF=null;
   document.getElementById('dtI').value=''; document.getElementById('dtF').value='';
   document.querySelectorAll('.period-bar .pb').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
