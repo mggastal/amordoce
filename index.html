@@ -10,11 +10,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 
 <meta charset="UTF-8">
-<script>/* VIRADA_ANO_NOVO: a partir de 24/12/2026 18h (Brasília) o site vira só Ano Novo */
-if (Date.now() >= Date.parse("2026-12-24T18:00:00-03:00")) location.replace("ano-novo/" + location.search);</script>
+<script>/* FIM_ANO_NOVO: até 31/12/2026 18h (Brasília) o site mostra o Ano Novo; depois, esta página padrão. ?previa=1 mostra antes. */
+if (Date.now() < Date.parse("2026-12-31T18:00:00-03:00") && !/[?&]previa=1/.test(location.search)) location.replace("ano-novo/" + location.search);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Encomendas de Natal e Ano Novo em Balneário Camboriú | Amor Doce</title>
-<meta name="description" content="Confeitaria artesanal no Centro de Balneário Camboriú. Menu de Natal e Menu de Ano Novo com bolos, taças de sobremesa, travessas, docinhos e salgados sob encomenda.">
+<title>Amor Doce | Confeitaria em Balneário Camboriú</title>
+<meta name="description" content="Confeitaria artesanal no Centro de Balneário Camboriú. Bolos em buttercream, brigadeiros gourmet e doces artesanais. Fale pelo WhatsApp ou visite a loja na Rua 3000, 445.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.amordocebc.com.br/">
 <meta name="geo.region" content="BR-SC">
@@ -23,224 +23,65 @@ if (Date.now() >= Date.parse("2026-12-24T18:00:00-03:00")) location.replace("ano
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Amor Doce">
 <meta property="og:url" content="https://www.amordocebc.com.br/">
-<meta property="og:title" content="Encomendas de Natal e Ano Novo em Balneário Camboriú | Amor Doce">
-<meta property="og:description" content="Escolha o Menu de Natal ou o Menu de Ano Novo da Amor Doce. Retirada na loja, no Centro de BC.">
-<meta property="og:image" content="https://www.amordocebc.com.br/natal/img/bolo-natalino.jpg">
+<meta property="og:title" content="Amor Doce | Confeitaria em Balneário Camboriú">
+<meta property="og:description" content="Confeitaria artesanal no Centro de Balneário Camboriú. Bolos em buttercream, brigadeiros gourmet e doces artesanais. Fale pelo WhatsApp ou visite a loja na Rua 3000, 445.">
+<meta property="og:image" content="https://www.amordocebc.com.br/imgs/loja-web.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Bakery",
-   "@id": "https://www.amordocebc.com.br/#confeitaria",
-   "name": "Amor Doce | Por Ana Luisa",
-   "alternateName": "Amor Doce Confeitaria",
-   "description": "Confeitaria artesanal no Centro de Balneário Camboriú. Bolos em buttercream, bentô cakes, brigadeiros gourmet, sobremesas e salgados sob encomenda, e Menu de Natal com retirada no dia 24/12.",
-   "url": "https://www.amordocebc.com.br/",
-   "logo": "https://www.amordocebc.com.br/imgs/logo.png",
-   "image": [
-    "https://www.amordocebc.com.br/natal/img/bolo-natalino.jpg"
-   ],
-   "telephone": "+55 47 99148-9325",
-   "priceRange": "R$",
-   "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Rua 3000, 445",
-    "addressLocality": "Balneário Camboriú",
-    "addressRegion": "SC",
-    "postalCode": "88330-334",
-    "addressCountry": "BR"
-   },
-   "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -26.993,
-    "longitude": -48.636
-   },
-   "areaServed": {
-    "@type": "City",
-    "name": "Balneário Camboriú"
-   },
-   "openingHoursSpecification": [
-    {
-     "@type": "OpeningHoursSpecification",
-     "dayOfWeek": [
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday"
-     ],
-     "opens": "13:00",
-     "closes": "18:00"
-    }
-   ],
-   "servesCuisine": [
-    "Confeitaria",
-    "Doces",
-    "Salgados"
-   ],
-   "sameAs": [
-    "https://www.instagram.com/amordocebc/",
-    "https://www.facebook.com/amordocebcsc/"
-   ],
-   "hasMenu": "https://www.amordocebc.com.br/natal/Menu_Natal_Amor_Doce_2026.pdf",
-   "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Menu de Natal 2026",
-    "itemListElement": [
-     {
-      "@type": "Offer",
-      "name": "Bolo Natalino 10 fatias",
-      "price": "200.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Bolo Natalino 10 fatias"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Guirlanda Brownie",
-      "price": "190.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Guirlanda Brownie"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Caixa 50 Docinhos",
-      "price": "260.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Caixa 50 Docinhos"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Taça Bombom de Uva ou Morango",
-      "price": "220.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Taça Bombom de Uva ou Morango"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Taça Nozes Supreme",
-      "price": "260.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Taça Nozes Supreme"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Taça Ambrosia",
-      "price": "160.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Taça Ambrosia"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Empadão 700 g",
-      "price": "70.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Empadão 700 g"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Torta Fria de Frango 5 fatias",
-      "price": "90.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Torta Fria de Frango 5 fatias"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Torta Fria de Legumes 5 fatias",
-      "price": "100.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Torta Fria de Legumes 5 fatias"
-      }
-     },
-     {
-      "@type": "Offer",
-      "name": "Mousse Salgada de Atum",
-      "price": "180.00",
-      "priceCurrency": "BRL",
-      "itemOffered": {
-       "@type": "Product",
-       "name": "Mousse Salgada de Atum"
-      }
-     }
-    ]
-   }
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://www.amordocebc.com.br/#site",
-   "url": "https://www.amordocebc.com.br/",
-   "name": "Amor Doce",
-   "inLanguage": "pt-BR"
-  }
- ]
+ "@type": "Bakery",
+ "@id": "https://www.amordocebc.com.br/#confeitaria",
+ "name": "Amor Doce | Por Ana Luisa",
+ "url": "https://www.amordocebc.com.br/",
+ "logo": "https://www.amordocebc.com.br/imgs/logo.png",
+ "image": ["https://www.amordocebc.com.br/imgs/loja-web.jpg"],
+ "telephone": "+55 47 99148-9325",
+ "address": {"@type": "PostalAddress", "streetAddress": "Rua 3000, 445, sala 1", "addressLocality": "Balneário Camboriú", "addressRegion": "SC", "postalCode": "88330-334", "addressCountry": "BR"},
+ "geo": {"@type": "GeoCoordinates", "latitude": -26.9994359, "longitude": -48.6288084},
+ "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:00", "closes": "18:00"}],
+ "sameAs": ["https://www.instagram.com/amordocebc/", "https://www.facebook.com/amordocebcsc/"]
 }
 </script>
 <link rel="icon" href="imgs/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --creme:#FBF6F0; --marrom:#4A3027; --suave:#7E6A62; --verde:#1F4A3A; --verde-escuro:#15362A; --vermelho:#B23A33; --noite:#16233F; --noite-escura:#0D1630; --ouro:#C9A24A; --ouro-claro:#F3E7C6; }
+  :root { --fundo:#FFFCFA; --rosa-claro:#FDF0F3; --rosa:#B85878; --marrom:#5C3D2E; --suave:#7E625A; --linha:#F3DDE3; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Nunito',sans-serif; background:var(--creme); color:var(--marrom); -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
+  body { font-family:'Nunito',sans-serif; background:var(--fundo); color:var(--marrom); line-height:1.6; -webkit-font-smoothing:antialiased; }
   img { display:block; max-width:100%; }
-  header { text-align:center; padding:34px 20px 22px; }
-  header img { height:64px; width:auto; margin:0 auto 18px; }
-  header p { font-size:13px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--vermelho); }
-  header h1 { font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(1.9rem,4vw,2.8rem); line-height:1.1; margin-top:8px; }
-  .opcoes { flex:1; width:min(1100px,100% - 32px); margin:0 auto 36px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-  .opcao { position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:520px; border-radius:26px; overflow:hidden; text-decoration:none; color:#fff; box-shadow:0 18px 44px rgba(0,0,0,.18); transition:transform .25s, box-shadow .25s; }
-  .opcao:hover { transform:translateY(-4px); box-shadow:0 26px 56px rgba(0,0,0,.24); }
-  .opcao > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .7s; }
-  .opcao:hover > img { transform:scale(1.04); }
-  .opcao::after { content:""; position:absolute; inset:0; }
-  .ano-novo::after { background:linear-gradient(180deg, rgba(13,22,48,0) 25%, rgba(13,22,48,.72) 55%, rgba(13,22,48,.96) 100%); }
-  .natal::after { background:linear-gradient(180deg, rgba(21,54,42,0) 25%, rgba(21,54,42,.72) 55%, rgba(21,54,42,.96) 100%); }
-  .texto { position:relative; z-index:1; padding:30px; }
-  .texto .tag { font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--ouro); }
-  .texto h2 { font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(2rem,3.4vw,2.7rem); line-height:1.05; margin:8px 0 10px; }
-  .texto h2 em { font-style:italic; font-weight:600; color:var(--ouro-claro); }
-  .texto p { font-size:16px; line-height:1.6; color:rgba(255,255,255,.85); margin-bottom:20px; max-width:420px; }
-  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:100px; font-weight:800; font-size:16px; }
-  .ano-novo .btn { background:var(--ouro); color:var(--noite-escura); }
-  .natal .btn { background:var(--vermelho); color:#fff; }
-  .btn svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
-  .ano-novo .brilho { position:absolute; inset:0; z-index:1; pointer-events:none; background-image:radial-gradient(rgba(243,231,198,.7) 1.2px, transparent 1.4px); background-size:54px 54px; mask-image:linear-gradient(180deg,#000 0%,transparent 45%); -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 45%); }
-  footer { text-align:center; padding:0 20px 28px; font-size:14px; color:var(--suave); line-height:1.7; }
-  footer a { color:var(--verde); font-weight:800; text-decoration:none; }
-  @media (max-width:760px) {
-    header { padding:24px 16px 16px; }
-    header img { height:52px; margin-bottom:12px; }
-    .opcoes { grid-template-columns:1fr; gap:14px; margin-bottom:24px; }
-    .opcao { min-height:300px; border-radius:20px; }
-    .texto { padding:22px; }
-    .texto p { font-size:15px; margin-bottom:14px; }
-    .btn { padding:12px 22px; font-size:15px; }
+  a { color:inherit; }
+  .largura { width:min(1080px,100% - 40px); margin:0 auto; }
+  .topo { display:grid; grid-template-columns:1fr 420px; gap:64px; align-items:center; padding:48px 0 64px; }
+  .topo .logo { height:92px; width:auto; margin-bottom:36px; }
+  .topo .foto { width:100%; height:540px; object-fit:cover; border-radius:26px; }
+  h1,h2 { font-family:'Playfair Display',serif; font-weight:700; line-height:1.12; }
+  h1 { font-size:clamp(2.1rem,4.4vw,3.3rem); }
+  h1 em { font-weight:600; color:var(--rosa); }
+  .topo p { font-size:18px; color:var(--suave); margin:18px 0 30px; max-width:440px; }
+  .botoes { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; padding:15px 28px; border-radius:100px; font-weight:800; font-size:17px; text-decoration:none; border:2px solid var(--rosa); color:var(--rosa); transition:background .2s,color .2s; }
+  .btn.cheio, .btn:hover { background:var(--rosa); color:#fff; }
+  .btn.cheio:hover { background:var(--marrom); border-color:var(--marrom); }
+  .btn:focus-visible { outline:3px solid var(--marrom); outline-offset:3px; }
+  .loja { background:var(--rosa-claro); padding:64px 0; }
+  .loja .largura { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  h2 { font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:24px; }
+  dl > div { padding:14px 0; border-top:1px solid var(--linha); }
+  dt { font-weight:800; }
+  dd { color:var(--suave); font-size:17px; }
+  iframe { display:block; width:100%; height:400px; border:0; border-radius:22px; background:#fff; }
+  footer { text-align:center; padding:28px 20px; font-size:15px; color:var(--suave); }
+  @media (max-width:820px) {
+    .topo { grid-template-columns:1fr; gap:32px; padding:28px 0 40px; text-align:center; }
+    .topo .logo { height:76px; margin:0 auto 24px; }
+    .topo p { margin:14px auto 24px; }
+    .topo .foto { height:340px; border-radius:20px; }
+    .botoes { flex-direction:column; }
+    .loja { padding:44px 0; }
+    .loja .largura { grid-template-columns:1fr; gap:28px; }
+    iframe { height:320px; }
   }
 </style>
 </head>
@@ -250,37 +91,36 @@ if (Date.now() >= Date.parse("2026-12-24T18:00:00-03:00")) location.replace("ano
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<header>
-  <img src="imgs/logo.png" alt="Amor Doce por Ana Luisa">
-  <p>Confeitaria artesanal · Balneário Camboriú</p>
-  <h1>Qual cardápio você quer ver?</h1>
-</header>
+<main>
+  <section class="topo largura">
+    <div>
+      <img class="logo" src="imgs/logo.png" alt="Amor Doce por Ana Luisa">
+      <h1>Confeitaria artesanal em <em>Balneário Camboriú</em></h1>
+      <p>Bolos em buttercream, brigadeiros gourmet e doces artesanais, feitos com carinho por Ana Luisa.</p>
+      <div class="botoes">
+        <a class="btn cheio" href="https://wa.me/5547991489325?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn" href="https://www.google.com/maps/place/Amor+Doce+%7C+Por+Ana+Luisa/data=!4m2!3m1!1s0x0:0xdff33ea6cf85846f" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+    <img class="foto" src="imgs/loja-web.jpg" alt="Balcão e vitrine da loja Amor Doce">
+  </section>
 
-<main class="opcoes">
-  <a class="opcao natal" href="natal/">
-    <img src="natal/img/bolo-natalino.jpg" alt="Bolo natalino do Menu de Natal">
-    <div class="texto">
-      <span class="tag">Natal 2026</span>
-      <h2>Menu de <em>Natal</em></h2>
-      <p>Bolo natalino, guirlanda de brownie, taças de sobremesa, docinhos e salgados para a sua ceia.</p>
-      <span class="btn">Ver cardápio de Natal <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+  <section class="loja">
+    <div class="largura">
+      <div>
+        <h2>Nossa loja</h2>
+        <dl>
+          <div><dt>Endereço</dt><dd>Rua 3000, nº 445, sala 1, Centro<br>Balneário Camboriú, SC</dd></div>
+          <div><dt>Atendimento</dt><dd>Terça a sexta, das 13h às 18h<br>Sábado pela manhã, só para retirada de encomendas</dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5547991489325?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">(47) 99148-9325</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/amordocebc/" target="_blank" rel="noopener">@amordocebc</a></dd></div>
+        </dl>
+      </div>
+      <iframe src="https://www.google.com/maps?q=Amor%20Doce%20Por%20Ana%20Luisa%2C%20Rua%203000%2C%20445%2C%20Balne%C3%A1rio%20Cambori%C3%BA&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa da loja Amor Doce" allowfullscreen></iframe>
     </div>
-  </a>
-  <a class="opcao ano-novo" href="ano-novo/">
-    <img src="ano-novo/img/tacas-bombom-uva-e-morango-loja.jpg" alt="Taças de sobremesa do Menu de Ano Novo">
-    <span class="brilho"></span>
-    <div class="texto">
-      <span class="tag">Réveillon</span>
-      <h2>Menu de <em>Ano Novo</em></h2>
-      <p>Taças de sobremesa, travessas e salgados para a sua virada, com retirada em horário marcado.</p>
-      <span class="btn">Ver cardápio de Ano Novo <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
-    </div>
-  </a>
+  </section>
 </main>
 
-<footer>
-  Rua 3000, 445 · Centro · Balneário Camboriú - SC<br>
-  <a href="https://wa.me/5547991489325?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener">WhatsApp (47) 99148-9325</a> · <a href="https://www.instagram.com/amordocebc/" target="_blank" rel="noopener">@amordocebc</a>
-</footer>
+<footer>Amor Doce por Ana Luisa · Balneário Camboriú, SC</footer>
 </body>
 </html>
