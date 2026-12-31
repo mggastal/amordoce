@@ -57,8 +57,8 @@ if (Date.now() >= Date.parse("2026-12-31T18:00:00-03:00")) location.replace("../
   .topo .logo { height:84px; width:auto; margin:0 auto 26px; }
   h1,h2,.hora { font-family:'Playfair Display',serif; font-weight:700; line-height:1.12; }
   .data { color:var(--ouro); font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:15px; }
-  h1 { font-size:clamp(2.1rem,5.4vw,3.5rem); margin:10px 0 14px; }
-  h1 em { color:var(--ouro-claro); font-weight:600; }
+  h1 { font-size:clamp(2.1rem,4.4vw,3.2rem); margin:10px 0 14px; }
+  h1 em { display:block; color:var(--ouro-claro); font-weight:600; }
   .lead { font-size:18px; color:#DDE2EE; max-width:520px; margin:0 auto 26px; }
   .quadro { display:inline-block; border:1px solid var(--ouro); border-radius:22px; padding:20px 34px; margin-bottom:28px; }
   .hora { font-size:clamp(1.9rem,5vw,2.7rem); color:var(--ouro-claro); }
@@ -72,7 +72,17 @@ if (Date.now() >= Date.parse("2026-12-31T18:00:00-03:00")) location.replace("../
   ul { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:20px 16px; }
   li img { width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:18px; }
   li span { display:block; text-align:center; font-weight:700; font-size:16px; line-height:1.3; margin-top:10px; }
-  footer { background:var(--noite-escura); color:#C9D0E0; text-align:center; font-size:15px; padding:26px 18px; }
+  .topo .largura { display:grid; grid-template-columns:1fr 400px; grid-template-areas:"abre capa" "acao capa"; column-gap:64px; align-items:center; text-align:left; }
+  .abre { grid-area:abre; align-self:end; } .acao { grid-area:acao; align-self:start; }
+  .capa { grid-area:capa; width:100%; height:560px; object-fit:cover; object-position:50% 66%; border-radius:26px; }
+  .topo .logo { margin-left:0; } .lead { margin-left:0; } .quadro { text-align:center; }
+  footer { background:var(--noite); color:#DDE2EE; padding:52px 0 0; }
+  .rodape { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  footer h2 { color:#fff; text-align:left; margin-bottom:20px; }
+  dl > div { padding:13px 0; border-top:1px solid rgba(201,162,74,.35); }
+  dt { font-weight:800; color:var(--ouro-claro); } dd { font-size:17px; } dd a { color:inherit; }
+  iframe[title] { display:block; width:100%; height:380px; border:0; border-radius:22px; background:#fff; }
+  .fim { text-align:center; font-size:14px; padding:30px 18px 26px; color:#AEB7CC; }
   @media (max-width:760px) {
     .topo { padding:20px 0 36px; }
     .topo .logo { height:68px; margin-bottom:18px; }
@@ -80,7 +90,12 @@ if (Date.now() >= Date.parse("2026-12-31T18:00:00-03:00")) location.replace("../
     .btn { position:fixed; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:5; padding:16px; box-shadow:0 8px 26px rgba(13,22,48,.45); }
     ul { grid-template-columns:repeat(2,1fr); gap:18px 12px; }
     li span { font-size:15px; }
-    footer { padding-bottom:100px; }
+    .topo .largura { display:block; text-align:center; }
+    .topo .logo { margin:0 auto 14px; height:58px; } h1 { font-size:1.8rem; margin:6px 0 10px; }
+    .lead { font-size:16px; line-height:1.45; margin:0 auto 16px; }
+    .capa { height:220px; object-position:50% 62%; border-radius:20px; margin-bottom:16px; }
+    footer { padding-top:40px; } .rodape { grid-template-columns:1fr; gap:26px; }
+    iframe[title] { height:300px; } .fim { padding-bottom:104px; }
   }
 </style>
 </head>
@@ -92,15 +107,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="topo">
   <div class="largura">
+    <div class="abre">
     <img class="logo" src="img/logo-branca-noite.jpg" alt="Amor Doce por Ana Luisa">
     <p class="data">Hoje, 31/12</p>
-    <h1>Não fez sua encomenda? <em>Ainda dá tempo.</em></h1>
+    <h1>Não fez sua encomenda para o Ano Novo? <em>Ainda dá tempo.</em></h1>
     <p class="lead">Você pode comprar e retirar direto na nossa loja, conforme a disponibilidade do dia.</p>
+    </div>
+    <img class="capa" src="img/tacas-bombom-uva-e-morango-loja.jpg" alt="Taças bombom de uva e de morango na loja Amor Doce">
+    <div class="acao">
     <div class="quadro">
       <div class="hora">Das 12h às 15h</div>
       <p>Rua 3000, nº 445, sala 1<br>Centro, Balneário Camboriú</p>
     </div>
     <div><a class="btn" href="https://wa.me/5547991489325?text=Ol%C3%A1!%20Quero%20saber%20o%20que%20tem%20dispon%C3%ADvel%20hoje%20na%20loja." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+    </div>
   </div>
 </header>
 
@@ -125,6 +145,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </main>
 
-<footer>Amor Doce por Ana Luisa · Balneário Camboriú, SC</footer>
+<footer>
+  <div class="largura rodape">
+    <div>
+      <h2>Nossa loja</h2>
+      <dl>
+        <div><dt>Hoje, 31/12</dt><dd>Das 12h às 15h</dd></div>
+        <div><dt>Endereço</dt><dd>Rua 3000, nº 445, sala 1, Centro<br>Balneário Camboriú, SC</dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5547991489325?text=Ol%C3%A1!%20Quero%20saber%20o%20que%20tem%20dispon%C3%ADvel%20hoje%20na%20loja." target="_blank" rel="noopener">(47) 99148-9325</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/amordocebc/" target="_blank" rel="noopener">@amordocebc</a></dd></div>
+      </dl>
+    </div>
+    <iframe src="https://www.google.com/maps?q=Amor%20Doce%20Por%20Ana%20Luisa%2C%20Rua%203000%2C%20445%2C%20Balne%C3%A1rio%20Cambori%C3%BA&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa da loja Amor Doce" allowfullscreen></iframe>
+  </div>
+  <p class="fim">Amor Doce por Ana Luisa · Balneário Camboriú, SC</p>
+</footer>
 </body>
 </html>
